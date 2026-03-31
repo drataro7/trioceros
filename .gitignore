@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+*.bak
 
 # debug
 npm-debug.log*
@@ -30,8 +31,9 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +41,29 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Rust/WASM build artifacts (498MB+)
+wasm-data-engine/target/
+
+# Trioceros local data
+.trioceros_push_data.json
+
+# Agent rules (Antigravity-specific, not for OSS)
+.agents/rules/
+
+# Unused scripts
+scripts/
+
+# Documentation (internal specs, not shipped)
+docs/
+
+# Unused public assets
+public/castle.obj
+public/castle.png
+public/mascot_bio.png
+public/trioceros_logo.png
+public/file.svg
+public/globe.svg
+public/next.svg
+public/vercel.svg
+public/window.svg

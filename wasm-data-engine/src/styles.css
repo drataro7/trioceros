@@ -1,0 +1,220 @@
+/* data-engine-core スタイル */
+
+/* チャートコンテナ */
+.trading-chart-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--chart-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ライト/ダークモード用のCSS変数 */
+:root {
+  --chart-bg: #ffffff;
+  --chart-text: #333333;
+  --chart-grid: #e5e7eb;
+  --chart-up: #26a69a;
+  --chart-down: #ef5350;
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.9);
+  --chart-tooltip-border: #ccc;
+  --chart-crosshair: rgba(0, 0, 0, 0.3);
+  --chart-sma: #2962ff;
+  --chart-ema: #9c27b0;
+  --chart-macd-line: #2962ff;
+  --chart-macd-signal: #ff6d00;
+  --chart-macd-histogram-up: rgba(38, 166, 154, 0.5);
+  --chart-macd-histogram-down: rgba(239, 83, 80, 0.5);
+  --chart-rsi: #7b1fa2;
+  --chart-control-bg: #f8f9fa;
+  --chart-control-border: #e5e7eb;
+  --chart-control-active: #e2e8f0;
+  --chart-button-hover: #f1f5f9;
+}
+
+/* ダークモード */
+.dark-theme {
+  --chart-bg: #131722;
+  --chart-text: #d1d4dc;
+  --chart-grid: #2a2e39;
+  --chart-up: #26a69a;
+  --chart-down: #ef5350;
+  --chart-tooltip-bg: rgba(30, 34, 45, 0.9);
+  --chart-tooltip-border: #2a2e39;
+  --chart-crosshair: rgba(255, 255, 255, 0.3);
+  --chart-sma: #4fc3f7;
+  --chart-ema: #ce93d8;
+  --chart-macd-line: #4fc3f7;
+  --chart-macd-signal: #ffb74d;
+  --chart-macd-histogram-up: rgba(38, 166, 154, 0.5);
+  --chart-macd-histogram-down: rgba(239, 83, 80, 0.5);
+  --chart-rsi: #ba68c8;
+  --chart-control-bg: #1e222d;
+  --chart-control-border: #2a2e39;
+  --chart-control-active: #262b3e;
+  --chart-button-hover: #2a2e39;
+}
+
+/* チャートキャンバス */
+.trading-chart-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ローディングインジケータ */
+.trading-chart-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--chart-tooltip-bg);
+  color: var(--chart-text);
+  padding: 10px 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+
+/* コントロール */
+.trading-chart-controls {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* ボタングループ */
+.chart-btn-group {
+  display: flex;
+  background: var(--chart-control-bg);
+  border: 1px solid var(--chart-control-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+/* ボタン */
+.chart-btn {
+  background: var(--chart-control-bg);
+  border: none;
+  border-right: 1px solid var(--chart-control-border);
+  color: var(--chart-text);
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.chart-btn:last-child {
+  border-right: none;
+}
+
+.chart-btn:hover {
+  background: var(--chart-button-hover);
+}
+
+.chart-btn.active {
+  background: var(--chart-control-active);
+  font-weight: bold;
+}
+
+/* ズームボタン */
+.chart-zoom-btn {
+  font-weight: bold;
+  font-size: 14px;
+  width: 30px;
+}
+
+/* ツールチップ */
+.trading-chart-tooltip {
+  position: absolute;
+  background: var(--chart-tooltip-bg);
+  border: 1px solid var(--chart-tooltip-border);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--chart-text);
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  max-width: 300px;
+  white-space: nowrap;
+}
+
+/* 十字線 */
+.trading-chart-crosshair-x,
+.trading-chart-crosshair-y {
+  position: absolute;
+  background-color: var(--chart-crosshair);
+  pointer-events: none;
+  z-index: 50;
+}
+
+.trading-chart-crosshair-x {
+  height: 1px;
+  width: 100%;
+}
+
+.trading-chart-crosshair-y {
+  width: 1px;
+  height: 100%;
+}
+
+/* 軸ラベル */
+.trading-chart-axis-label {
+  position: absolute;
+  background: var(--chart-tooltip-bg);
+  border: 1px solid var(--chart-tooltip-border);
+  border-radius: 2px;
+  padding: 2px 4px;
+  font-size: 10px;
+  color: var(--chart-text);
+  pointer-events: none;
+  z-index: 60;
+}
+
+/* レジェンド */
+.trading-chart-legend {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: var(--chart-tooltip-bg);
+  border: 1px solid var(--chart-tooltip-border);
+  border-radius: 4px;
+  padding: 8px;
+  font-size: 12px;
+  color: var(--chart-text);
+  z-index: 70;
+}
+
+.trading-chart-legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.trading-chart-legend-color {
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border-radius: 2px;
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+  .chart-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  
+  .trading-chart-controls {
+    top: 5px;
+    right: 5px;
+  }
+}
